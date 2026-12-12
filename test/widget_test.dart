@@ -37,6 +37,17 @@ void main() {
     expect(meal.ingredients, isEmpty);
   });
 
+  test('Meal.fromJson uses the country when the area is null', () {
+    final meal = Meal.fromJson({
+      'idMeal': '53483',
+      'strMeal': 'Acaraje',
+      'strArea': null,
+      'strCountry': 'Brazil',
+    });
+
+    expect(meal.area, 'Brazil');
+  });
+
   test('Meal toJson and fromJson give the same meal back', () {
     final meal = Meal(id: '7', name: 'Soup', thumbnail: 'x.jpg');
     final copy = Meal.fromJson(meal.toJson());
