@@ -82,10 +82,16 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
   /// Bonus: open the recipe video in YouTube (or the browser).
   Future<void> _openVideo(String url) async {
-    final opened = await launchUrl(
-      Uri.parse(url),
-      mode: LaunchMode.externalApplication,
-    );
+    bool opened;
+    try {
+      opened = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      // The link is not valid, or no app can open it.
+      opened = false;
+    }
     if (!opened && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not open the video.')),
