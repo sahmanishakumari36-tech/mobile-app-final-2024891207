@@ -27,7 +27,12 @@ class MealApi {
     if (response.statusCode != 200) {
       throw Exception('The server returned an error (${response.statusCode}).');
     }
-    return jsonDecode(response.body);
+    try {
+      return jsonDecode(response.body);
+    } catch (e) {
+      // The server sent something that is not valid JSON.
+      throw Exception('The server sent an unexpected answer. Please try again.');
+    }
   }
 
   /// Home screen: all categories.
