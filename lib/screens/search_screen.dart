@@ -107,8 +107,17 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               const Icon(Icons.search_off, size: 64),
               const SizedBox(height: 12),
-              Text(
-                'No meals found for "$_lastQuery".\nTry another name.',
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: 'No meals match "'),
+                    TextSpan(
+                      text: _lastQuery,
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                    const TextSpan(text: '"'),
+                  ],
+                ),
                 textAlign: TextAlign.center,
               ),
             ],
